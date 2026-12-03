@@ -154,33 +154,20 @@ require("lazy").setup({
       "yetone/avante.nvim",
       lazy = false,
       version = false,
+      build = "CARGO_TARGET_DIR='' make",
       opts = {
-        provider = "ollama_remote",
-        auto_suggestions_provider = "ollama_remote",
+        provider = "ollama",
         mode = "legacy",
         providers = {
-          ollama_remote = {
-            __inherited_from = "openai",
+          ollama = {
             endpoint = "http://jhcitserver:11434/v1",
-            model = "qwen2.5-coder:7b",
-            api_key_name = "",
-            -- HÄR VAR SYNTAXFELET FIXAT: Lagt till en fullständig curl-parser för OpenAI-protokollet
-            parse_curl_args = function(opts, code_opts)
-              return {
-                url = opts.endpoint .. "/chat/completions",
-                headers = {
-                  ["Accept"] = "application/json",
-                  ["Content-Type"] = "application/json",
-                },
-                body = {
-                  model = opts.model,
-                  messages = code_opts.messages,
+            model = "qwen25-coder-32k",
+            extra_request_body = {
+              options = {
+                  num_ctx = 32768,
                   temperature = 0.2,
-                  max_tokens = 4096,
-                  stream = true,
-                },
-              }
-            end,
+              },
+            },
           },
         },
         mappings = {
@@ -190,7 +177,6 @@ require("lazy").setup({
           }
         },
       },
-      build = "make",
       config = function(_, opts)
         require("avante").setup(opts)
 
@@ -204,6 +190,8 @@ require("lazy").setup({
         "MunifTanjim/nui.nvim",
         "hrsh7th/nvim-cmp",
         "nvim-tree/nvim-web-devicons",
+        "ColinKennedy/mega.logging",
+        "ColinKennedy/mega.cmdparse",
         {
           "HakonHarnes/img-clip.nvim",
           event = "VeryLazy",
@@ -211,8 +199,13 @@ require("lazy").setup({
             default = { embed_image_as_markdown = true, real_path = true },
           },
         },
-        "ColinKennedy/mega.logging",
-        "ColinKennedy/mega.cmdparse",
+        {
+          "MeanderingProgrammer/render-markdown.nvim",
+          opts = {
+            file_types = { "markdown", "Avante" },
+          },
+          ft = { "markdown", "Avante" },
+        },
       },
     }, -- Slut på Avante
   }, -- Här stängs spec-blocket
