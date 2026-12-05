@@ -7,10 +7,10 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- 2. PLUGINS-KONFIGURATION (Hämtar automatiskt från lua/plugins.lua)
+require("settings")
 require("plugins")
 
 -- 3. GRUNDLÄGGANDE EDITEURINSTÄLLNINGAR
-require("settings")
 require("keymaps")
 require("abbreviations")
 require("autocmds")
