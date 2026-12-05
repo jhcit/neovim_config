@@ -26,3 +26,38 @@ git clone https://github.com/folke/lazy.nvim.git ~/.local/share/nvim/lazy/lazy.n
 
 echo "Success! Neovim tarball installed perfectly."
 
+echo "Installing NerdFont"
+
+set -e
+
+FONT_NAME="JetBrainsMono"
+FONT_DIR="$HOME/.local/share/fonts/$FONT_NAME"
+ZIP_FILE="/tmp/${FONT_NAME}.zip"
+DOWNLOAD_URL="https://github.com{FONT_NAME}.zip"
+
+read -r -p "Do you want to install ${FONT_NAME} Nerd Font? (y/N): " choice
+
+if [[ "$choice" =~ ^[Yy]$ ]]; then
+    echo "Checking dependencies..."
+    for cmd in curl unzip fc-cache; do
+        if ! command -v "$cmd" &> /dev/null; then
+            echo "Error: '$cmd' is not installed. Please install it first."
+            exit 1
+        fi
+    done
+
+    echo "Downloading ${FONT_NAME} Nerd Font..."
+    mkdir -p "$FONT_DIR"
+    curl -fLo "$ZIP_FILE" "$DOWNLOAD_URL"
+
+    echo "Extracting font files to $FONT_DIR..."
+    unzip -o "$ZIP_FILE" -d "$FONT_DIR"
+
+    echo "Cleaning up and updating font cache..."
+    rm -f "$ZIP_FILE"
+    fc-cache -fv
+
+    echo "Done! Select '${FONT_NAME} Nerd Font' in your terminal preferences."
+else
+    echo "Installation skipped."
+fi
