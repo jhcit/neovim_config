@@ -14,6 +14,7 @@ require("plugins")
 require("keymaps")
 require("abbreviations")
 require("autocmds")
+require("functions")
 
 -- ===================================================================
 -- TVINGAD DIREKT-DEBUGGER (Klistras in längst ner i din neovim_config/init.lua)
