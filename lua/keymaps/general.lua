@@ -1,6 +1,9 @@
 -- Sidofälten (NvimTree & BufExplorer)
 vim.keymap.set('n', '<leader>e', ':NvimTreeToggle<CR>', { desc = "Toggla Filträd" })
 
+-- no hl search by esc
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
+
 -- Ladda om alla dina inställningar och kortkommandon utan att starta om Neovim
 vim.keymap.set('n', '<leader>sv', function()
   -- Rensa Luas minne (cache) för dina egna moduler så de kan laddas om
@@ -67,3 +70,9 @@ vim.keymap.set({"n", "v"}, "<leader>pd", function()
   
   return 'p'
 end, { expr = true, desc = "Paste from 'd' and sync to clipboard" })
+
+vim.keymap.set("n", "<leader><leader>{", "i{}<ESC>")
+vim.keymap.set("n", "<leader><leader>[", "i[]<ESC>")
+vim.keymap.set("n", "<leader><leader>(", "i()<ESC>")
+vim.keymap.set("n", '<leader><leader>"', 'i""<ESC>')
+vim.keymap.set("n", "<leader><leader>'", "i''<ESC>")
