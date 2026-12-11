@@ -8,15 +8,22 @@ require("lazy").setup({
 
   -- ALLA dina plugins ligger här inuti "spec"-blocket
   spec = {
-    -- [Färgtema]
-    {
-      "folke/tokyonight.nvim",
-      lazy = false,
-      priority = 1000,
-      config = function()
-        vim.cmd([[colorscheme industry]])
-      end,
-    },
+--    -- [Färgtema]
+--    {
+--      "rebelot/kanagawa.nvim",
+--      lazy = false,
+--      priority = 1000,
+--      config = function()
+--        require("kanagawa").setup({
+--          theme = "dragon",
+--          background = {
+--            dark = "dragon",
+--            light = "lotus",
+--          },
+--        })
+--        vim.cmd([[colorscheme kanagawa-dragon]])
+--      end,
+--    },
 
     -- [Git integration]
     { "tpope/vim-fugitive" },
@@ -28,11 +35,25 @@ require("lazy").setup({
       opts = {
         sync_root_with_cwd = true,
         respect_buf_cwd = true,
+        filters = {
+            git_ignored = false,
+        },
       },
     },
 
     -- [Debugging - Grunden]
     { "mfussenegger/nvim-dap" },
+
+    -- [Lua API-hjälp för Neovim-config]
+    {
+      "folke/lazydev.nvim",
+      ft = "lua",
+      opts = {
+        library = {
+          { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        },
+      },
+    },
 
     -- [LSP-hantering]
     {
@@ -44,7 +65,7 @@ require("lazy").setup({
       config = function()
         require("mason").setup()
         require("mason-lspconfig").setup({
-          ensure_installed = { "rust_analyzer", "pyright", "clangd" }
+          ensure_installed = { "rust_analyzer", "pyright", "clangd", "lua_ls"}
         })
         -- Define global/buffer keymaps using autocmd instead of legacy on_attach
         vim.api.nvim_create_autocmd('LspAttach', {
@@ -154,7 +175,9 @@ require("lazy").setup({
       "yetone/avante.nvim",
       lazy = false,
       version = false,
-      build = "CARGO_TARGET_DIR='' make",
+      --build = "CARGO_TARGET_DIR='' make",
+
+      build = "make",
       opts = {
         provider = "ollama",
         mode = "legacy",
@@ -181,7 +204,14 @@ require("lazy").setup({
         require("avante").setup(opts)
 
         -- Sätt upp dina kortkommandon globalt så de alltid fungerar:
-        vim.keymap.set({ "n", "v" }, "<leader>aa", "<cmd>AvanteAsk<cr>", { desc = "AI Chat" })
+        vim.keymap.set({ "n", "v" }, "<leader>aa", function ()
+           local sidebar = require("avante").get() 
+           if sidebar and sidebar:is_open() then
+               sidebar:close()
+            else 
+                require("avante.api").ask()
+           end
+        end, { desc = "AI toggle chat" })
         vim.keymap.set("v", "<leader>ae", "<cmd>AvanteEdit<cr>", { desc = "AI Edit" })
       end,
       dependencies = {
