@@ -30,13 +30,22 @@ echo "Install dependencies"
 
 sudo apt update && sudo apt install -y neovim git curl unzip tar build-essential ripgrep fd-find tree-sitter-cli xclip wl-clipboard fontconfig 
 
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-cd ~/.local/share/nvim/lazy/avante.nvim && make BUILD_FROM_SOURCE=true
 sudo apt update && sudo apt install -y pkg-config libssl-dev
 sudo apt update && sudo apt install -y build-essential cmake
 sudo apt update && sudo apt install -y nodejs npm
 sudo apt-get install zstd
+
 curl -fsSL https://ollama.com/install.sh | sh
+
+read -r -p "Do you want to install rust? (y/N): " choice
+if [[ "$choice" =~ ^[Yy]$ ]]; then
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    cd ~/.local/share/nvim/lazy/avante.nvim && make BUILD_FROM_SOURCE=true
+else
+    echo "Installation skipped."
+fi
+
+choice=N
 
 echo "Installing NerdFont"
 
