@@ -183,7 +183,7 @@ require("lazy").setup({
         mode = "legacy",
         providers = {
           ollama = {
-            endpoint = "http://jhcitserver:11434",
+            endpoint = "http://jhcit-ai-work:11434",
             model = "qwen25-coder-32k",
             extra_request_body = {
               options = {
