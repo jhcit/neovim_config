@@ -184,10 +184,10 @@ require("lazy").setup({
         providers = {
           ollama = {
             endpoint = "http://jhcit-ai-work:11434",
-            model = "qwen25-coder-32k",
+            model = "qwen2.5-coder:14b",
             extra_request_body = {
               options = {
-                  num_ctx = 32768,
+                  num_ctx = 12288,
                   temperature = 0.2,
               },
             },

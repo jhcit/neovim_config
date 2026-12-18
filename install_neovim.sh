@@ -35,6 +35,8 @@ cd ~/.local/share/nvim/lazy/avante.nvim && make BUILD_FROM_SOURCE=true
 sudo apt update && sudo apt install -y pkg-config libssl-dev
 sudo apt update && sudo apt install -y build-essential cmake
 sudo apt update && sudo apt install -y nodejs npm
+sudo apt-get install zstd
+curl -fsSL https://ollama.com/install.sh | sh
 
 echo "Installing NerdFont"
 
