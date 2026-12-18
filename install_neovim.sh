@@ -26,6 +26,15 @@ git clone https://github.com/folke/lazy.nvim.git ~/.local/share/nvim/lazy/lazy.n
 
 echo "Success! Neovim tarball installed perfectly."
 
+echo "Install dependencies"
+
+sudo apt update && sudo apt install -y neovim git curl unzip tar build-essential ripgrep fd-find tree-sitter-cli xclip wl-clipboard fontconfig 
+
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+cd ~/.local/share/nvim/lazy/avante.nvim && make BUILD_FROM_SOURCE=true
+sudo apt update && sudo apt install -y pkg-config libssl-dev
+sudo apt update && sudo apt install -y build-essential cmake
+
 echo "Installing NerdFont"
 
 set -e
