@@ -26,17 +26,9 @@ vim.keymap.set("n", "<leader>to", function()
   term.open()
 end, { desc = "Öppna ny numrerad terminal" })
 
-vim.keymap.set("n", "<leader>tr", function()
-  term.open("cargo run")
-end, { desc = "Kör cargo run i ny terminal" })
-
 vim.keymap.set("n", "<leader>tc", function()
   term.close()
 end, { desc = "Välj terminalnummer att stänga" })
-
-vim.keymap.set("n", "<leader>t1", function()
-  term.close(1)
-end, { desc = "Stäng Terminal #1" })
 
 vim.keymap.set("n", "<leader>tX", function()
   term.close_all()

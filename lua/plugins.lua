@@ -40,6 +40,17 @@ require("lazy").setup({
         },
       },
     },
+     -- [AI Assistant]
+    {
+      "olimorris/codecompanion.nvim",
+      dependencies = {
+        "nvim-lua/plenary.nvim",
+        "nvim-treesitter/nvim-treesitter",
+      },
+      config = function()
+        require("config.codecompanion")
+      end,
+    },
 
     -- [Debugging - Grunden]
     { "mfussenegger/nvim-dap" },
@@ -173,6 +184,7 @@ require("lazy").setup({
     ---------------------------------------------------------------------
     {
       "yetone/avante.nvim",
+      enabled = false,
       lazy = false,
       version = false,
       --build = "CARGO_TARGET_DIR='' make",
@@ -181,10 +193,14 @@ require("lazy").setup({
       opts = {
         provider = "ollama",
         mode = "legacy",
+        behaviour = {
+            auto_apply_diff_after_generation = false,
+        },
         providers = {
           ollama = {
             endpoint = "http://jhcit-ai-work:11434",
             model = "qwen2.5-coder:14b",
+            disable_tools = true,
             extra_request_body = {
               options = {
                   num_ctx = 12288,
