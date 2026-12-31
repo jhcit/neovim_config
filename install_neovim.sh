@@ -40,16 +40,8 @@ fi
 
 read -r -p "Install JetBrainsMono Nerd Font (only needed on desktop/GUI)? (y/N): " choice
 if [[ "$choice" =~ ^[Yy]$ ]]; then
-  FONT_NAME="JetBrainsMono"
-  FONT_DIR="$HOME/.local/share/fonts/$FONT_NAME"
-  ZIP_FILE="/tmp/${FONT_NAME}.zip"
-  DOWNLOAD_URL="https://github.com{FONT_NAME}.zip"
-
-  mkdir -p "$FONT_DIR"
-  curl -fLo "$ZIP_FILE" "$DOWNLOAD_URL"
-  unzip -o "$ZIP_FILE" -d "$FONT_DIR"
-  rm -f "$ZIP_FILE"
-  fc-cache -fv
-  echo "Done! Select '${FONT_NAME} Nerd Font' in your terminal preferences."
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  chmod +x "$SCRIPT_DIR/install_nerd.sh"
+  "$SCRIPT_DIR/install_nerd.sh" install JetBrainsMono
 fi
 
